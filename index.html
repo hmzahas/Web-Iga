@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iga-Ku Restaurant | Iga BBQ & Steak Terbaik di Jakarta</title>
+    <meta name="description" content="Nikmati Iga BBQ & Steak Terbaik di Suasana Luar Ruangan yang Nyaman. Santai dengan lampu hangat, ruang artistik, dan barbekyu lezat.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="noise-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-gradient-to-b from-[var(--bg)] to-transparent">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="#" class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-[var(--accent)] to-[var(--accent-warm)] rounded-full flex items-center justify-center">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold tracking-tight" style="font-family: 'Playfair Display', serif;">Iga-Ku</h1>
+                        <p class="text-xs text-[var(--fg-muted)] -mt-1">Restaurant</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex items-center gap-8">
+<a href="#home" class="nav-link text-sm font-medium">Beranda</a>
+                    <a href="#about" class="nav-link text-sm font-medium">Tentang</a>
+                    <a href="#menu" class="nav-link text-sm font-medium">Menu</a>
+                    <a href="#services" class="nav-link text-sm font-medium">Layanan</a>
+                    <a href="#reviews" class="nav-link text-sm font-medium">Ulasan</a>
+                    <a href="#contact" class="nav-link text-sm font-medium">Kontak</a>
+                </div>
+
+                <div class="hidden md:flex items-center gap-4">
+<a href="#reservation" class="btn-primary text-sm">Reservasi Meja</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="menuBtn" class="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5" aria-label="Toggle menu">
+                    <span class="w-6 h-0.5 bg-[var(--fg)] transition-all duration-300" id="menuLine1"></span>
+                    <span class="w-6 h-0.5 bg-[var(--fg)] transition-all duration-300" id="menuLine2"></span>
+                    <span class="w-6 h-0.5 bg-[var(--fg)] transition-all duration-300" id="menuLine3"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="menu-backdrop" id="menuBackdrop"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="flex flex-col gap-6">
+            <a href="#home" class="text-2xl font-semibold" style="font-family: 'Playfair Display', serif;">Beranda</a>
+
+            <a href="#about" class="text-2xl font-semibold" style="font-family: 'Playfair Display', serif;">Tentang</a>
+
+            <a href="#menu" class="text-2xl font-semibold" style="font-family: 'Playfair Display', serif;">Menu</a>
+
+            <a href="#services" class="text-2xl font-semibold" style="font-family: 'Playfair Display', serif;">Services</a>
+            <a href="#reviews" class="text-2xl font-semibold" style="font-family: 'Playfair Display', serif;">Reviews</a>
+            <a href="#contact" class="text-2xl font-semibold" style="font-family: 'Playfair Display', serif;">Contact</a>
+            <div class="pt-6 border-t border-[var(--border)]">
+                <a href="#reservation" class="btn-primary w-full text-center block">Reserve Table</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen relative flex items-center overflow-hidden">
+        <div class="fire-glow top-1/4 left-1/4"></div>
+        <div class="fire-glow bottom-1/4 right-1/4" style="animation-delay: -4s;"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 py-32 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="flex flex-wrap gap-3 mb-6 reveal">
+                        <span class="badge">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                            </svg>
+                            Rating 4.5
+                        </span>
+                        <span class="badge">BBQ Terbaik di Kota</span>
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6 reveal reveal-delay-1">
+                        Nikmati <span class="text-[var(--accent)]">Iga BBQ</span> & Steak Terbaik
+                    </h1>
+                    
+                    <p class="text-xl text-[var(--fg-muted)] mb-8 max-w-lg reveal reveal-delay-2">
+                        Nikmati barbekyu dan steak lezat di suasana luar ruangan nyaman dengan lampu hangat dan atmosfer artistik.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4 mb-10 reveal reveal-delay-3">
+                        <a href="#reservation" class="btn-primary">Reservasi Meja</a>
+                        <a href="#masukan link wa" target="_blank" class="btn-secondary flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                            </svg>
+                            Pesan Sekarang
+                        </a>
+                    </div>
+                    
+                    <div class="flex items-center gap-8 reveal reveal-delay-4">
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-[var(--accent)]">600+</p>
+                            <p class="text-sm text-[var(--fg-muted)]">Ulasan Bahagia</p>
+                        </div>
+                        <div class="w-px h-12 bg-[var(--border)]"></div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-[var(--accent)]">Rp 50K-75K</p>
+                            <p class="text-sm text-[var(--fg-muted)]">Harga Terjangkau</p>
+                        </div>
+                        <div class="w-px h-12 bg-[var(--border)]"></div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-[var(--accent)]">Open</p>
+                            <p class="text-sm text-[var(--fg-muted)]">Until 22:00</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hero Image -->
+                <div class="relative reveal reveal-delay-2">
+                    <div class="relative z-10 float-slow">
+                        <div class="img-overlay aspect-square max-w-lg mx-auto">
+                            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80" alt="BBQ Ribs" class="w-full h-full object-cover">
+                        </div>
+                        
+                        <!-- Floating Badge -->
+                        <div class="absolute -bottom-4 -left-4 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-4 shadow-2xl float-medium z-20">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-gradient-to-br from-[var(--accent)] to-[var(--accent-warm)] rounded-xl flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                <p class="font-semibold">Hidangan Andalan</p>
+                                <p class="text-sm text-[var(--accent)]">Iga BBQ</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Rating Badge -->
+                        <div class="absolute -top-4 -right-4 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-4 shadow-2xl float-slow z-20">
+                            <div class="flex items-center gap-2">
+                            <div class="flex">
+                                    <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                    <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                    <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                    <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                    <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                </div>
+                                <span class="font-semibold">4.5</span>
+                            </div>
+                            <p class="text-xs text-[var(--fg-muted)] mt-1">Berdasarkan 600+ ulasan</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Background Glow -->
+                    <div class="absolute inset-0 bg-gradient-to-br from-[var(--accent)] to-transparent opacity-10 blur-3xl rounded-full"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+                    <span class="text-xs text-[var(--fg-muted)]">Gulir ke Bawah</span>
+            <svg class="w-5 h-5 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[var(--border)] to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Image Grid -->
+                <div class="gallery-grid reveal">
+                    <div class="gallery-item img-overlay">
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80" alt="Restaurant Interior" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item img-overlay">
+                        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=80" alt="Dining" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item img-overlay">
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&q=80" alt="Outdoor Seating" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                
+                <!-- Content -->
+                <div>
+                    <span class="badge mb-4 reveal">Cerita Kami</span>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6 reveal reveal-delay-1">
+                        Permen Tersembunyi untuk <span class="text-[var(--accent)]">Pecinta BBQ</span>
+                    </h2>
+
+                    <p class="text-lg text-[var(--fg-muted)] mb-6 reveal reveal-delay-2">
+                        Restoran Iga-Ku adalah tempat makan santai yang dipenuhi cahaya hangat, menawarkan bbq dan steak lezat di ruang artistik dengan tempat duduk di luar ruangan.</p>
+                    <p class="text-lg text-[var(--fg-muted)] mb-8 reveal reveal-delay-3">
+                        Kami bangga menciptakan suasana yang nyaman, santai, dan ramah keluarga yang membuat kami populer di kalangan mahasiswa, wisatawan, dan kelompok yang mencari pengalaman bersantap yang tak terlupakan.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-xl p-5 reveal reveal-delay-3">
+                            <div class="w-12 h-12 bg-gradient-to-br from-[var(--accent)] to-[var(--accent-warm)] rounded-xl flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-semibold mb-2">Suasana Nyaman</h3>
+                            <p class="text-sm text-[var(--fg-muted)]">Pencahayaan hangat dan dekorasi artistik menciptakan suasana bersantap yang sempurna.</p>
+                        </div>
+                        
+                        <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-xl p-5 reveal reveal-delay-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-[var(--accent)] to-[var(--accent-warm)] rounded-xl flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-semibold mb-2">Makanan Berkualitas</h3>
+                            <p class="text-sm text-[var(--fg-muted)]">Bahan-bahan premium yang disiapkan dengan penuh semangat dan keahlian.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-3 reveal reveal-delay-5">
+                        <span class="badge">Outdoor Seating</span>
+                        <span class="badge">Family Friendly</span>
+                        <span class="badge">Live Music</span>
+                        <span class="badge">Student Favorite</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-24 relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-[var(--bg-secondary)] to-[var(--bg)]"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <span class="badge mb-4 reveal">Menu Kami</span>
+                <parameter name="path">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 reveal reveal-delay-1">BBQ & Steak Lezat</h2>
+                <p class="text-lg text-[var(--fg-muted)] max-w-2xl mx-auto reveal reveal-delay-2">
+                    Mulai dari iga BBQ andalan kami hingga hidangan klasik Indonesia, jelajahi menu kami yang dirancang dengan cermat.
+                </p>
+            </div>
+            
+            <!-- Category Filter -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12 reveal reveal-delay-3">
+                <button class="category-pill active" data-category="all">All</button>
+                <button class="category-pill" data-category="indonesian">Indonesian</button>
+                <button class="category-pill" data-category="ricebowl">Rice Bowl</button>
+                <button class="category-pill" data-category="european">European</button>
+                <button class="category-pill" data-category="cemilan">Cemilan</button>
+                <button class="category-pill" data-category="family-pack">Family Pack</button>
+                <button class="category-pill" data-category="beverage">Beverage</button>
+                <button class="category-pill" data-category="sidedish">SideDish</button>
+                <button class="category-pill" data-category="additional">Additional</button>
+            </div>
+            
+            <!-- Signature Section -->
+            <div class="bg-gradient-to-r from-[var(--bg-card)] to-[var(--bg-secondary)] border border-[var(--border)] rounded-3xl p-8 mb-12 reveal reveal-delay-3">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 bg-gradient-to-br from-[var(--accent)] to-[var(--accent-warm)] rounded-full flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold">Paket Keluarga & Menu Unggulan</h3>
+                </div>
+                <p class="text-[var(--fg-muted)] mb-4">Sangat cocok untuk dinikmati bersama keluarga dan teman. Hidangan favorit kami disiapkan dengan resep spesial.</p>
+                <span class="price-tag text-xl">Rp 50.000 - Rp 250.000</span>
+            </div>
+            
+            <!-- Menu Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="menuGrid">
+                <!-- Menu items will be rendered by JS -->
+            </div>
+
+            <!-- Tombol Lihat Semua -->
+            <div id="showAllBtn" class="mt-10 justify-center" style="display:flex;">
+                <button onclick="showAllMenu()" class="btn-primary flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    Lihat Semua Menu
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 relative">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[var(--border)] to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="badge mb-4 reveal">Layanan Kami</span>
+                <parameter name="path">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 reveal reveal-delay-1">Apa yang Kami Tawarkan</h2>
+                <p class="text-lg text-[var(--fg-muted)] max-w-2xl mx-auto reveal reveal-delay-2">
+                    Ada berbagai cara untuk menikmati makanan lezat kami, mulai dari makan di tempat hingga pesan antar.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service Cards -->
+                <div class="menu-card p-8 reveal reveal-delay-1">
+                    <div class="w-14 h-14 bg-gradient-to-br from-[var(--accent)] to-[var(--accent-warm)] rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Makan di Tempat</h3>
+                    <p class="text-[var(--fg-muted)]">Nikmati santapan Anda di restoran kami yang nyaman dengan suasana hangat dan pilihan tempat duduk di luar ruangan.</p>
+                </div>
+                
+                <div class="menu-card p-8 reveal reveal-delay-2">
+                    <div class="w-14 h-14 bg-gradient-to-br from-[var(--accent)] to-[var(--accent-warm)] rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Membawa pergi</h3>
+                    <p class="text-[var(--fg-muted)]">Pesan terlebih dahulu dan ambil makanan Anda. Cepat dan praktis untuk jadwal yang sibuk.</p>
+                </div>
+                
+                <div class="menu-card p-8 reveal reveal-delay-3">
+                    <div class="w-14 h-14 bg-gradient-to-br from-[var(--accent)] to-[var(--accent-warm)] rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Pengiriman</h3>
+                    <p class="text-[var(--fg-muted)]">Dapatkan hidangan favorit Anda diantar langsung ke rumah Anda. Pengiriman tanpa kontak tersedia.</p>
+                </div>
+                
+                <div class="menu-card p-8 reveal reveal-delay-4">
+                    <div class="w-14 h-14 bg-gradient-to-br from-[var(--accent)] to-[var(--accent-warm)] rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Katering</h3>
+                    <p class="text-[var(--fg-muted)]">Sedang merencanakan acara? Kami menyediakan layanan katering untuk pesta, rapat, dan acara kumpul-kumpul.</p>
+                </div>
+                
+                <div class="menu-card p-8 reveal reveal-delay-5">
+                    <div class="w-14 h-14 bg-gradient-to-br from-[var(--accent)] to-[var(--accent-warm)] rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Pelayanan Meja</h3>
+                    <p class="text-[var(--fg-muted)]">Duduklah dengan nyaman dan bersantai sementara staf kami yang ramah melayani Anda di meja Anda dengan penuh perhatian.</p>
+                </div>
+                
+                <div class="menu-card p-8 reveal reveal-delay-5">
+                    <div class="w-14 h-14 bg-gradient-to-br from-[var(--accent)] to-[var(--accent-warm)] rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Pemesanan Konter</h3>
+                    <p class="text-[var(--fg-muted)]">Layanan konter cepat bagi mereka yang lebih suka memesan langsung dan mengambil makanan mereka.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section class="py-24 relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-[var(--bg)] to-[var(--bg-secondary)]"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <span class="badge mb-4 reveal">Fasilitas</span>
+                <parameter name="path">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 reveal reveal-delay-1">Comfort & Convenience</h2>
+                <p class="text-lg text-[var(--fg-muted)] max-w-2xl mx-auto reveal reveal-delay-2">
+                    Everything you need for a pleasant dining experience.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-6 text-center reveal reveal-delay-1 hover:border-[var(--accent)] transition-colors">
+                    <svg class="w-8 h-8 mx-auto mb-3 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/>
+                    </svg>
+                    <p class="font-medium text-sm">Free Wi-Fi</p>
+                </div>
+                
+                <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-6 text-center reveal reveal-delay-2 hover:border-[var(--accent)] transition-colors">
+                    <svg class="w-8 h-8 mx-auto mb-3 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    <p class="font-medium text-sm">Outdoor Seating</p>
+                </div>
+                
+                <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-6 text-center reveal reveal-delay-3 hover:border-[var(--accent)] transition-colors">
+                    <svg class="w-8 h-8 mx-auto mb-3 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                    </svg>
+                    <p class="font-medium text-sm">Toilets</p>
+                </div>
+                
+                <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-6 text-center reveal reveal-delay-4 hover:border-[var(--accent)] transition-colors">
+                    <svg class="w-8 h-8 mx-auto mb-3 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>
+                    </svg>
+                    <p class="font-medium text-sm">Parking</p>
+                </div>
+                
+                <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-6 text-center reveal reveal-delay-5 hover:border-[var(--accent)] transition-colors">
+                    <svg class="w-8 h-8 mx-auto mb-3 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                    <p class="font-medium text-sm">Family Friendly</p>
+                </div>
+                
+                <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-6 text-center reveal reveal-delay-5 hover:border-[var(--accent)] transition-colors">
+                    <svg class="w-8 h-8 mx-auto mb-3 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    <p class="font-medium text-sm">Reservation</p>
+                </div>
+            </div>
+            
+            <!-- Live Music Highlight -->
+            <div class="mt-12 bg-gradient-to-r from-[var(--accent)] to-[var(--accent-warm)] rounded-3xl p-8 md:p-12 text-center reveal">
+                <div class="max-w-2xl mx-auto">
+                    <div class="flex justify-center mb-4">
+                        <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white mb-3">Live Music Nights</h3>
+                    <p class="text-white/90 text-lg">Join us for special live music performances and enjoy great food with even better vibes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-24 relative">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[var(--border)] to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="badge mb-4 reveal">Testimonials</span>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 reveal reveal-delay-1">What Our Guests Say</h2>
+                <div class="flex items-center justify-center gap-3 reveal reveal-delay-2">
+                    <div class="flex">
+                        <svg class="w-6 h-6 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-6 h-6 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-6 h-6 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-6 h-6 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-6 h-6 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <span class="text-xl font-semibold">4.5</span>
+                    <span class="text-[var(--fg-muted)]">from 600+ reviews</span>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="reviewsGrid">
+                <!-- Reviews will be rendered by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="reservation" class="py-24 relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-[var(--bg-secondary)] to-[var(--bg)]"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="badge mb-4 reveal">Book a Table</span>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6 reveal reveal-delay-1">Reserve Your Spot</h2>
+                    <p class="text-lg text-[var(--fg-muted)] mb-8 reveal reveal-delay-2">
+                        Skip the wait and reserve your table in advance. Perfect for special occasions or just a great night out.
+                    </p>
+                    
+                    <div class="space-y-4 reveal reveal-delay-3">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-[var(--accent)] to-[var(--accent-warm)] rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-semibold">Opening Hours</p>
+                                <p class="text-[var(--fg-muted)]">Open daily until 22:00</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-[var(--accent)] to-[var(--accent-warm)] rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-semibold">Call Us</p>
+                                <p class="text-[var(--fg-muted)]"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-3xl p-8 reveal reveal-delay-2">
+                    <form id="reservationForm" class="space-y-5">
+                        <div class="grid md:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Name</label>
+                                <input type="text" class="form-input" placeholder="Your name" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Phone</label>
+                                <input type="tel" class="form-input" placeholder="Your phone number" required>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Date</label>
+                                <input type="date" class="form-input" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Time</label>
+                                <input type="time" class="form-input" required>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Number of Guests</label>
+                            <select class="form-input">
+                                <option>1-2 guests</option>
+                                <option>3-4 guests</option>
+                                <option>5-6 guests</option>
+                                <option>7+ guests</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Special Requests</label>
+                            <textarea class="form-input" rows="3" placeholder="Any special requests or dietary requirements"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary w-full">Reserve Now</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 relative">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[var(--border)] to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="badge mb-4 reveal">Location</span>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 reveal reveal-delay-1">Find Us</h2>
+                <p class="text-lg text-[var(--fg-muted)] max-w-2xl mx-auto reveal reveal-delay-2">
+                    Visit us at our cozy location in South Jakarta.
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-3xl p-8 reveal">
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-[var(--accent)] to-[var(--accent-warm)] rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-lg">Address</p>
+                                <p class="text-[var(--fg-muted)]">Jl. Minangkabau Timur No.21, Jakarta Selatan</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-[var(--accent)] to-[var(--accent-warm)] rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-lg">Phone</p>
+                                <p class="text-[var(--fg-muted)]"></p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-[var(--accent)] to-[var(--accent-warm)] rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-lg">Hours</p>
+                                <p class="text-[var(--fg-muted)]">Open daily until 22:00</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 flex flex-wrap gap-4">
+                        <a href="https://maps.google.com/?q=Jl.+Minangkabau+Timur+No.21+Jakarta+Selatan" target="_blank" class="btn-primary flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                            </svg>
+                            Get Directions
+                        </a>
+                        <a href="" target="_blank" class="btn-secondary flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                            </svg>
+                            WhatsApp
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Map -->
+                <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-3xl overflow-hidden reveal reveal-delay-2">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.2904125869997!2d106.85!3d-6.25!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMTUnMDAuMCJTIDEwNsKwNTEnMDAuMCJF!5e0!3m2!1sen!2sid!4v1234567890"
+                        width="100%" 
+                        height="100%" 
+                        style="border:0; min-height: 400px;" 
+                        allowfullscreen="" 
+                        loading="lazy"
+                        title="Iga-Ku Restaurant Location">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-[var(--border)]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-[var(--accent)] to-[var(--accent-warm)] rounded-full flex items-center justify-center">
+                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold tracking-tight" style="font-family: 'Playfair Display', serif;">Iga-Ku</h1>
+                            <p class="text-xs text-[var(--fg-muted)] -mt-1">Restaurant</p>
+                        </div>
+                    </div>
+                    <p class="text-[var(--fg-muted)] max-w-sm">
+                        Delicious BBQ & Steak with Cozy Vibes. A hidden gem in Jakarta for food lovers seeking quality and atmosphere.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <div class="space-y-2">
+                        <a href="#home" class="block text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors">Home</a>
+                        <a href="#about" class="block text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors">About</a>
+                        <a href="#menu" class="block text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors">Menu</a>
+                        <a href="#reservation" class="block text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors">Reservations</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <div class="space-y-2 text-[var(--fg-muted)]">
+                        <p></p>
+                        <p></p>
+                        <p></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-[var(--border)]">
+                <p class="text-sm text-[var(--fg-muted)]">2024 Iga-Ku Restaurant. All rights reserved.</p>
+                <div class="flex items-center gap-4 mt-4 md:mt-0">
+                    <span class="badge">Best BBQ Ribs in Town</span>
+                    <span class="badge">Affordable & Cozy</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+</body>
+</html>
